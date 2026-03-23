@@ -1,153 +1,153 @@
-# Previsão de Custos Médicos com Machine Learning
+# Medical Cost Prediction with Machine Learning
 
-Projeto de Machine Learning para prever custos médicos individuais utilizando técnicas de regressão.
+Machine Learning project to predict individual medical costs using regression techniques.
 
-## 📋 Descrição do Projeto
+## 📋 Project Description
 
-Este projeto implementa e compara dois modelos de regressão para prever custos médicos (`charges`) com base em características demográficas e de estilo de vida dos pacientes. O objetivo é identificar os principais fatores que influenciam os custos de saúde e desenvolver um modelo preditivo preciso.
+This project implements and compares two regression models to predict medical costs (`charges`) based on demographic and lifestyle characteristics of patients. The objective is to identify the main factors that influence health costs and develop an accurate predictive model.
 
-## 🎯 Objetivos
+## 🎯 Objectives
 
-- Explorar e analisar dados de custos médicos
-- Identificar fatores determinantes nos custos de saúde
-- Implementar e comparar modelos de regressão
-- Avaliar o desempenho dos modelos usando métricas apropriadas
+- Explore and analyze medical cost data
+- Identify determining factors in health costs
+- Implement and compare regression models
+- Evaluate model performance using appropriate metrics
 
 ## 📊 Dataset
 
-O dataset contém **1.338 registros** com as seguintes variáveis:
+The dataset contains **1,338 records** with the following variables:
 
-### Variáveis Independentes (Features)
-- **age**: Idade do beneficiário
-- **sex**: Sexo do beneficiário (female/male)
-- **bmi**: Índice de Massa Corporal (Body Mass Index)
-- **children**: Número de filhos/dependentes cobertos pelo seguro
-- **smoker**: Status de fumante (yes/no)
-- **region**: Região residencial nos EUA (northeast, northwest, southeast, southwest)
+### Independent Variables (Features)
+- **age**: Beneficiary's age
+- **sex**: Beneficiary's gender (female/male)
+- **bmi**: Body Mass Index
+- **children**: Number of children/dependents covered by insurance
+- **smoker**: Smoking status (yes/no)
+- **region**: Residential region in the US (northeast, northwest, southeast, southwest)
 
-### Variável Dependente (Target)
-- **charges**: Custos médicos individuais faturados pelo seguro de saúde
+### Dependent Variable (Target)
+- **charges**: Individual medical costs billed by health insurance
 
-## 🔧 Tecnologias Utilizadas
+## 🔧 Technologies Used
 
 - **Python 3.x**
-- **Pandas**: Manipulação e análise de dados
-- **NumPy**: Computação numérica
-- **Matplotlib & Seaborn**: Visualização de dados
-- **Scikit-learn**: Modelagem e avaliação de machine learning
+- **Pandas**: Data manipulation and analysis
+- **NumPy**: Numeric computing
+- **Matplotlib & Seaborn**: Data visualization
+- **Scikit-learn**: Machine learning modeling and evaluation
 
-## 📁 Estrutura do Projeto
+## 📁 Project Structure
 
 ```
-Machine_Learning - projeto_2/
+Machine_Learning - project_2/
 │
 ├── data/
-│   └── custo_medico.csv          # Dataset original
+│   └── custo_medico.csv          # Original dataset
 │
-├── projeto_2_custo_medico.ipynb  # Notebook principal com análise completa
-└── README.md                      # Este arquivo
+├── project_2_medical_cost.ipynb  # Main notebook with complete analysis
+└── README.md                      # This file
 ```
 
-## 🚀 Como Executar
+## 🚀 How to Run
 
-1. **Clone o repositório**
+1. **Clone the repository**
    ```bash
-   git clone <url-do-repositorio>
-   cd "Machine_Learning - projeto_2"
+   git clone <repository-url>
+   cd "Machine_Learning - project_2"
    ```
 
-2. **Instale as dependências**
+2. **Install dependencies**
    ```bash
    pip install pandas numpy seaborn matplotlib scikit-learn
    ```
 
-3. **Execute o notebook**
+3. **Run the notebook**
    ```bash
-   jupyter notebook projeto_2_custo_medico.ipynb
+   jupyter notebook project_2_medical_cost.ipynb
    ```
 
-## 📈 Metodologia
+## 📈 Methodology
 
-### 1. Exploração Inicial
-- Carregamento e inspeção dos dados
-- Identificação de variáveis numéricas e categóricas
-- Análise de estatísticas descritivas
+### 1. Initial Exploration
+- Data loading and inspection
+- Identification of numeric and categorical variables
+- Descriptive statistics analysis
 
-### 2. Análise Exploratória (EDA)
-- Visualização da relação entre idade e custos
-- Análise da influência do IMC nos custos
-- Comparação de custos entre fumantes e não fumantes
-- Identificação de padrões e correlações
+### 2. Exploratory Analysis (EDA)
+- Visualization of relationship between age and costs
+- Analysis of BMI influence on costs
+- Cost comparison between smokers and non-smokers
+- Pattern and correlation identification
 
-### 3. Pré-processamento
-- **Encoding**: Transformação de variáveis categóricas usando One-Hot Encoding
-- **Divisão dos dados**: 80% treino / 20% teste
-- **Padronização**: Normalização das variáveis numéricas (age, bmi, children)
+### 3. Preprocessing
+- **Encoding**: Transformation of categorical variables using One-Hot Encoding
+- **Data split**: 80% train / 20% test
+- **Standardization**: Normalization of numeric variables (age, bmi, children)
 
-### 4. Modelagem
-Dois modelos foram implementados e comparados:
+### 4. Modeling
+Two models were implemented and compared:
 
-#### 4.1 Regressão Linear
-- Modelo baseline para estabelecer performance mínima
-- Assume relações lineares entre features e target
+#### 4.1 Linear Regression
+- Baseline model to establish minimum performance
+- Assumes linear relationships between features and target
 
 #### 4.2 Random Forest Regressor
-- Modelo ensemble baseado em árvores de decisão
-- Capaz de capturar relações não-lineares
+- Ensemble model based on decision trees
+- Capable of capturing non-linear relationships
 
-### 5. Avaliação
-Métricas utilizadas:
-- **MAE** (Mean Absolute Error): Erro médio absoluto
-- **RMSE** (Root Mean Squared Error): Raiz do erro quadrático médio
-- **R²** (Coefficient of Determination): Proporção da variância explicada
+### 5. Evaluation
+Metrics used:
+- **MAE** (Mean Absolute Error): Mean absolute error
+- **RMSE** (Root Mean Squared Error): Root mean squared error
+- **R²** (Coefficient of Determination): Proportion of explained variance
 
-## 📊 Resultados
+## 📊 Results
 
-| Modelo              | MAE      | RMSE     | R²     |
+| Model              | MAE      | RMSE     | R²     |
 |---------------------|----------|----------|--------|
 | Linear Regression   | 4181.19  | 5796.28  | 0.7836 |
 | **Random Forest**   | **2543.98** | **4567.78** | **0.8656** |
 
-### Principais Descobertas
+### Main Findings
 
-1. **Tabagismo é o fator mais determinante**: Fumantes apresentam custos médicos significativamente mais altos
-2. **Idade influencia positivamente**: Custos tendem a aumentar com a idade, especialmente para fumantes
-3. **IMC tem impacto moderado**: Índice de massa corporal mostra correlação com custos
-4. **Random Forest supera Regressão Linear**: O modelo ensemble capturou melhor as relações não-lineares, explicando 86.5% da variância dos custos
+1. **Smoking is the most determining factor**: Smokers have significantly higher medical costs
+2. **Age influences positively**: Costs tend to increase with age, especially for smokers
+3. **BMI has moderate impact**: Body mass index shows correlation with costs
+4. **Random Forest outperforms Linear Regression**: The ensemble model better captured non-linear relationships, explaining 86.5% of cost variance
 
-### Importância das Features (Random Forest)
-O modelo identificou as seguintes features como mais importantes (em ordem decrescente):
-1. Smoker (Fumante)
-2. Age (Idade)
-3. BMI (IMC)
-4. Children (Número de filhos)
-5. Demais variáveis regionais e de sexo
+### Feature Importance (Random Forest)
+The model identified the following features as most important (in descending order):
+1. Smoker
+2. Age
+3. BMI
+4. Children (Number of children)
+5. Other regional and gender variables
 
-## ⚠️ Limitações
+## ⚠️ Limitations
 
-- **Tamanho do dataset**: Conjunto relativamente pequeno (1.338 registros) pode limitar a generalização
-- **Features limitadas**: Não considera fatores como histórico familiar, doenças preexistentes ou outros hábitos de vida
-- **Granularidade geográfica**: A variável `region` é muito ampla e não captura diferenças locais de custo
-- **Dados temporais**: Não há informação sobre quando os custos foram incorridos (inflação médica)
+- **Dataset size**: Relatively small set (1,338 records) may limit generalization
+- **Limited features**: Does not consider factors like family history, pre-existing conditions, or other lifestyle habits
+- **Geographic granularity**: The `region` variable is very broad and does not capture local cost differences
+- **Temporal data**: No information about when costs were incurred (medical inflation)
 
-## 🔮 Melhorias Futuras
+## 🔮 Future Improvements
 
-- [ ] Incluir mais features clínicas (pressão arterial, colesterol, glicemia)
-- [ ] Adicionar dados de estilo de vida (exercícios, dieta, consumo de álcool)
-- [ ] Implementar técnicas de feature engineering
-- [ ] Testar outros algoritmos (XGBoost, LightGBM, Redes Neurais)
-- [ ] Realizar tuning de hiperparâmetros com GridSearch/RandomSearch
-- [ ] Implementar validação cruzada para avaliação mais robusta
-- [ ] Criar uma API para servir o modelo em produção
+- [ ] Include more clinical features (blood pressure, cholesterol, blood glucose)
+- [ ] Add lifestyle data (exercise, diet, alcohol consumption)
+- [ ] Implement feature engineering techniques
+- [ ] Test other algorithms (XGBoost, LightGBM, Neural Networks)
+- [ ] Perform hyperparameter tuning with GridSearch/RandomSearch
+- [ ] Implement cross-validation for more robust evaluation
+- [ ] Create an API to serve the model in production
 
-## 👨‍💻 Autor
+## 👨‍💻 Author
 
-Projeto desenvolvido por Lucas para fins de estudo e aprendizado.
+Project developed by Lucas for study and learning purposes.
 
-## 📄 Licença
+## 📄 License
 
-Este projeto é de código aberto e está disponível para fins educacionais.
+This project is open source and available for educational purposes.
 
 ---
 
-**Nota**: Este projeto foi desenvolvido com fins educacionais e não deve ser utilizado para decisões médicas ou de seguros reais.
+**Note**: This project was developed for educational purposes and should not be used for real medical or insurance decisions.
